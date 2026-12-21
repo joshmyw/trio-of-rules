@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en" data-pack="textured-wash" data-ga-state="ready">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trio of Rules</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style-pack/tokens.css">
+  <link rel="stylesheet" href="style-pack/entry.css" data-ga-style>
+  <link rel="stylesheet" href="style-pack/theme.css">
+  <link rel="stylesheet" href="styles/trio.css">
+</head>
+<body>
+  <main id="app" class="trio-app" data-ga-world data-ga-art-stage>
+    <!-- Dedicated Full-Screen Illustrated Title Screen (visible ONLY when data-ga-state="ready") -->
+    <section
+      id="screen-title"
+      class="title-screen"
+      data-ga-run-ready
+      aria-labelledby="ready-title"
+    >
+      <div class="title-backdrop" aria-hidden="true">
+        <img
+          id="title-cover-img"
+          class="title-cover-img"
+          src="assets/sprites/title-cover.png"
+          alt=""
+          width="1920"
+          height="1080"
+          fetchpriority="high"
+          decoding="sync"
+        >
+        <div class="title-vignette"></div>
+      </div>
+
+      <div class="title-stack">
+        <p class="title-eyebrow" id="ready-subtitle">Three fixed heroes. One reading of intent.</p>
+        <h1 class="title-heading" id="ready-title" data-ga-copy="title">Trio of Rules</h1>
+        <p class="title-summary" id="ready-rules"></p>
+
+        <div class="title-actions">
+          <button
+            type="button"
+            id="btn-start"
+            class="plaque-btn primary-cta"
+            data-primary
+            data-ga-ui="start"
+          >
+            Start Battle
+          </button>
+          <button
+            type="button"
+            id="btn-multiplayer"
+            class="plaque-btn walnut-btn"
+          >
+            Multiplayer
+          </button>
+          <button
+            type="button"
+            id="btn-ready-locale"
+            class="plaque-btn walnut-btn"
+            data-ga-locale-switch
+          >
+            ภาษาไทย
+          </button>
+          <button
+            type="button"
+            id="btn-ready-sound"
+            class="plaque-btn walnut-btn"
+          >
+            Sound: On
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Bleed Anti-Slop Battle Shell (visible during playing / paused / won / lost) -->
+    <div id="battle-shell" class="battle-shell" hidden>
+      <canvas id="battle-canvas" aria-label="Battlefield"></canvas>
+
+      <!-- Floating Top HUD -->
+      <header class="hud-floating" data-ga-hud="critical">
+        <!-- Floating Top-Left Walnut & Brass Plaque -->
+        <div class="hud-plaque-left">
+          <div class="plaque-top-row">
+            <button
+              type="button"
+              id="encounter-banner"
+              class="encounter-trigger"
+              data-ga-action="wait"
+            >
+              <span id="encounter-label" class="encounter-stage">Boss 1/3</span>
+              <span class="plaque-sep" aria-hidden="true">·</span>
+              <span id="boss-name" class="encounter-boss">Mossback Boar</span>
+            </button>
+
+            <div class="plaque-stats" aria-label="Battle Counters">
+              <span class="plaque-stat" id="stat-turn">Turn 1</span>
+              <span class="plaque-sep" aria-hidden="true">·</span>
+              <span class="plaque-stat" id="stat-deck">Deck 4</span>
+              <span class="plaque-sep" aria-hidden="true">·</span>
+              <span class="plaque-stat" id="stat-discard">Discard 0</span>
+            </div>
+          </div>
+
+          <div class="goal-cue" id="goal-banner" data-ga-goal></div>
+        </div>
+
+        <!-- Floating Top-Right Utility Plaques -->
+        <nav class="hud-plaque-right" aria-label="Battle Controls">
+          <button
+            type="button"
+            id="btn-locale"
+            class="plaque-btn walnut-btn"
+            data-ga-locale-switch
+          >
+            ภาษาไทย
+          </button>
+          <button
+            type="button"
+            id="btn-sound"
+            class="plaque-btn walnut-btn"
+          >
+            Sound: On
+          </button>
+          <button
+            type="button"
+            id="btn-pause"
+            class="plaque-btn walnut-btn"
+            data-ga-ui="pause"
+          >
+            Pause
+          </button>
+          <button
+            type="button"
+            id="btn-hud-reset"
+            class="plaque-btn walnut-btn"
+          >
+            Title
+          </button>
+        </nav>
+      </header>
+
+      <!-- Bottom Stack: Toast + Contextual Tactical Bars + Sleek Dark-Timber Card Rail -->
+      <div class="battle-bottom-stack">
+        <div id="battle-toast" class="battle-toast" data-ga-feedback aria-live="polite"></div>
+
+        <div id="card-preview-bar" class="card-preview-bar" aria-live="polite" hidden></div>
+
+        <!-- Ally Target Selection Bar -->
+        <section id="target-bar" class="tactical-bar target-bar" aria-label="Target Selection" hidden>
+          <span id="target-prompt" class="tactical-bar-label">Choose an ally target</span>
+          <div id="target-hero-btns" class="tactical-bar-actions"></div>
+          <button type="button" id="btn-target-cancel" class="plaque-btn walnut-btn">Cancel</button>
+        </section>
+
+        <!-- Co-op Seat Switcher & Quick Ping Bar -->
+        <section id="coop-bar" class="tactical-bar coop-bar" aria-label="Co-op Controls" hidden>
+          <div id="coop-seat-bar" class="coop-seat-bar"></div>
+          <div id="ping-bar" class="ping-bar" aria-label="Tactical Pings">
+            <button type="button" class="plaque-btn walnut-btn ping-btn" data-ping="counter">Counter!</button>
+            <button type="button" class="plaque-btn walnut-btn ping-btn" data-ping="break">Break Armor!</button>
+            <button type="button" class="plaque-btn walnut-btn ping-btn" data-ping="heal">Need Heal!</button>
+            <button type="button" class="plaque-btn walnut-btn ping-btn" data-ping="ready">Ready!</button>
+          </div>
+        </section>
+
+        <!-- Boss Planning Panel (Party vs Boss Mode — Boss Seat) -->
+        <section id="boss-plan-panel" class="boss-plan-panel" aria-label="Boss Planning Phase" hidden>
+          <div class="boss-plan-header">
+            <strong id="boss-plan-title" class="boss-plan-title">Boss Planning Phase</strong>
+            <span id="boss-plan-note" class="boss-plan-note"></span>
+          </div>
+          <div id="boss-plan-body" class="boss-plan-body">
+            <div id="boss-intent-list" class="boss-intent-list"></div>
+            <div id="boss-target-row" class="boss-target-row" hidden>
+              <span id="boss-target-label" class="boss-target-label">Target Hero</span>
+              <div id="boss-target-list" class="boss-target-list"></div>
+            </div>
+            <button type="button" id="btn-boss-commit" class="plaque-btn primary-cta">Lock Intent</button>
+          </div>
+        </section>
+
+        <section id="card-dock" class="card-dock" aria-label="Skill Cards">
+          <div id="card-hand" class="card-hand"></div>
+
+          <aside class="turn-panel">
+            <div class="energy-box" id="energy-box">
+              <div class="energy-pips" id="energy-pips" aria-hidden="true"></div>
+              <span class="energy-text" id="energy-text">Energy 3/3</span>
+            </div>
+            <button
+              type="button"
+              id="btn-end-turn"
+              class="plaque-btn end-turn-btn"
+              data-primary
+              data-ga-action="end-turn"
+            >
+              End Turn
+            </button>
+          </aside>
+        </section>
+      </div>
+
+      <!-- Pause Overlay (Illuminated Parchment Folio) -->
+      <section
+        id="overlay-pause"
+        class="overlay-backdrop"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="pause-title"
+        hidden
+      >
+        <div class="folio-card">
+          <h2 class="folio-title" id="pause-title">Battle Paused</h2>
+          <p class="folio-lead" id="pause-note"></p>
+          <div class="folio-actions">
+            <button
+              type="button"
+              id="btn-resume"
+              class="plaque-btn primary-cta"
+              data-primary
+              data-ga-ui="resume"
+            >
+              Resume
+            </button>
+            <button
+              type="button"
+              id="btn-pause-reset"
+              class="plaque-btn folio-secondary-btn"
+              data-ga-ui="reset"
+            >
+              Title
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settlement Overlay (Illuminated Parchment Folio) -->
+      <section
+        id="overlay-end"
+        class="overlay-backdrop"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="end-title"
+        hidden
+      >
+        <div class="folio-card folio-end-card">
+          <h2 class="folio-title" id="end-title">Victory</h2>
+          <p class="folio-lead" id="end-note" data-ga-cause></p>
+
+          <div class="metrics-grid" id="end-metrics">
+            <div class="metric-tile">
+              <span class="metric-label" id="lbl-metric-counters">Counters Reflected</span>
+              <strong class="metric-val" id="val-metric-counters">0</strong>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label" id="lbl-metric-armor">Armor Broken</span>
+              <strong class="metric-val" id="val-metric-armor">0</strong>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label" id="lbl-metric-cleansed">Debuffs Cleansed</span>
+              <strong class="metric-val" id="val-metric-cleansed">0</strong>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label" id="lbl-metric-turns">Turns</span>
+              <strong class="metric-val" id="val-metric-turns">0</strong>
+            </div>
+          </div>
+
+          <div class="history-box">
+            <h3 class="history-title" id="history-title" data-ga-history-label>Last 5 Runs</h3>
+            <ol class="history-list" id="history-list" data-ga-history></ol>
+          </div>
+
+          <div class="folio-actions">
+            <button
+              type="button"
+              id="btn-restart"
+              class="plaque-btn primary-cta"
+              data-primary
+              data-ga-ui="restart"
+            >
+              Play Again
+            </button>
+            <button
+              type="button"
+              id="btn-end-reset"
+              class="plaque-btn folio-secondary-btn"
+              data-ga-ui="reset"
+            >
+              Title
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Multiplayer Lobby Overlay (Illuminated Parchment Folio, accessible from Title Screen) -->
+    <section
+      id="overlay-lobby"
+      class="overlay-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lobby-title"
+      hidden
+    >
+      <div class="folio-card folio-lobby-card">
+        <div class="lobby-header">
+          <h2 class="folio-title" id="lobby-title">Multiplayer Room</h2>
+          <span class="lobby-status-badge" id="lobby-status">Disconnected</span>
+        </div>
+        <p class="folio-lead" id="lobby-subtitle"></p>
+        <p class="lobby-error" id="lobby-error" role="alert" hidden></p>
+
+        <!-- Entry View: Create or Join -->
+        <div id="lobby-entry" class="lobby-section">
+          <div class="lobby-create-row">
+            <button type="button" id="btn-create-coop" class="plaque-btn primary-cta">Create Co-op Room</button>
+            <button type="button" id="btn-create-vs-boss" class="plaque-btn primary-cta">Create Party vs Boss</button>
+          </div>
+
+          <div class="lobby-join-row">
+            <input
+              type="text"
+              id="lobby-code-input"
+              class="lobby-input"
+              maxlength="8"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Enter room code"
+              aria-label="Room Code"
+            >
+            <button type="button" id="btn-join-room" class="plaque-btn folio-secondary-btn">Join Room</button>
+          </div>
+
+          <div class="folio-actions">
+            <button type="button" id="btn-lobby-close" class="plaque-btn folio-secondary-btn">Cancel</button>
+          </div>
+        </div>
+
+        <!-- Active Room View: Code, Seats, Start -->
+        <div id="lobby-room" class="lobby-section" hidden>
+          <div class="lobby-room-meta">
+            <span id="lobby-room-mode" class="lobby-mode-tag">Co-op Party (2–3P)</span>
+            <div class="lobby-code-box">
+              <span id="lobby-room-code-label" class="lobby-code-label">Room Code</span>
+              <strong id="lobby-room-code" class="lobby-code-val">----</strong>
+              <button type="button" id="btn-copy-code" class="plaque-btn folio-secondary-btn">Copy Code</button>
+            </div>
+          </div>
+
+          <div class="lobby-seats-wrap">
+            <h3 id="lobby-seats-title" class="lobby-seats-title">Claim Seats</h3>
+            <div id="lobby-seats" class="lobby-seats-grid"></div>
+          </div>
+
+          <p id="lobby-wait-note" class="folio-lead lobby-wait-note" hidden></p>
+
+          <div class="folio-actions">
+            <button type="button" id="btn-start-match" class="plaque-btn primary-cta" hidden>Start Match</button>
+            <button type="button" id="btn-leave-room" class="plaque-btn folio-secondary-btn">Leave Room</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multiplayer Disconnect / Room Dissolved Alert Folio -->
+    <section
+      id="overlay-mp-notice"
+      class="overlay-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="mp-notice-title"
+      hidden
+    >
+      <div class="folio-card">
+        <h2 class="folio-title" id="mp-notice-title">Room Dissolved</h2>
+        <p class="folio-lead" id="mp-notice-body"></p>
+        <div class="folio-actions">
+          <button type="button" id="btn-mp-takeover" class="plaque-btn primary-cta" hidden>Take Over Hero &amp; Resume</button>
+          <button type="button" id="btn-mp-dissolve" class="plaque-btn folio-secondary-btn" hidden>Dissolve Room</button>
+          <button type="button" id="btn-mp-return" class="plaque-btn primary-cta" hidden>Return to Title</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

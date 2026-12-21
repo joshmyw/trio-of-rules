@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "path": "style-textured-wash/display.woff2",
+      "kind": "font",
+      "source": {
+        "kind": "reuse",
+        "url": "https://fontsource.org/fonts/fraunces/about",
+        "author": "Fraunces Project Authors",
+        "license": "OFL-1.1",
+        "downloadUrl": "https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5.3.0/files/fraunces-latin-600-normal.woff2",
+        "sha256": "3a1de7711d147bad4422825045f87597fd77cca72e7c96d3b0a81735d00dda82",
+        "at": "2026-12-15T14:20:18.325Z"
+      }
+    },
+    {
+      "path": "style-textured-wash/OFL.txt",
+      "kind": "reference",
+      "source": {
+        "kind": "reuse",
+        "url": "https://fontsource.org/fonts/fraunces/about",
+        "author": "Fraunces Project Authors",
+        "license": "OFL-1.1",
+        "downloadUrl": "https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5.3.0/LICENSE",
+        "sha256": "cd3384cafac6f2bddc3955273958a2e029f97027c8037ac539ef5744a77b579e",
+        "at": "2026-12-15T14:20:18.329Z"
+      }
+    },
+    {
+      "path": "sprites/backdrop-meadow.png",
+      "kind": "backdrop",
+      "size": {
+        "w": 1280,
+        "h": 720
+      },
+      "source": {
+        "kind": "generated",
+        "provider": "nano-banana"
+      }
+    },
+    {
+      "path": "sprites/hero-warden.png",
+      "kind": "sprite",
+      "size": {
+        "w": 312,
+        "h": 360
+      },
+      "source": {
+        "kind": "generated",
+        "provider": "nano-banana"
+      }
+    },
+    {
+      "path": "sprites/hero-striker.png",
+      "kind": "sprite",
+      "size": {
+        "w": 327,
+        "h": 360
+      },
+      "source": {
+        "kind": "generated",
+        "provider": "nano-banana"
+      }
+    },
+    {
+      "path": "sprites/hero-mender.png",
+      "kind": "sprite",
+      "size": {
+        "w": 326,
+        "h": 360
+      },
+      "source": {
+        "kind": "generated",
+        "provider": "nano-banana"
+      }
+    },
+    {
+      "path": "sprites/boss-boar.png",
+      "kind": "sprite",
+      "size": {
+        "w": 521,
+        "h": 440
+      },
+      "source": {
+        "kind": "generated",
+        "provider": "nano-banana"
+      }
+    },
+    {
+      "path": "sprites/boss-stag.png",
+      "kind": "sprite",
+      "size": {
+        "w": 418,
+        "h": 480
+      },
+      "source": {
+        "kind": "generated",
+        "provider": "nano-banana"
+      }
+    },
+    {
+      "path": "sprites/boss-bear.png",
+      "kind": "sprite",
+      "size": {
+        "w": 429,
+        "h": 500
+      },
+      "source": {
+        "kind": "generated",
+        "provider": "nano-banana"
+      }
+    },
+    {
+      "path": "audio/bgm.mp3",
+      "kind": "audio",
+      "bytes": 6001415,
+      "source": {
+        "kind": "reuse",
+        "origin": "games/brushwalk/game/assets/flight.mp3",
+        "license": "CC0-1.0",
+        "sha256": "e1f1f7770f613ea65213948939973a3280511fa70bac3e0e57322b3908f8e8dc"
+      }
+    },
+    {
+      "path": "audio/card-draw.ogg",
+      "kind": "audio",
+      "bytes": 12489,
+      "source": {
+        "kind": "reuse",
+        "url": "https://kenney.nl/assets/casino-audio",
+        "origin": "modes/guided/skills/ga-audio/packs/assets/casino-audio/Audio/card-fan-1.ogg",
+        "author": "Kenney Vleugels",
+        "license": "CC0-1.0",
+        "sha256": "7a9758ccad8899baef1b9f60b4064e4baa724a548293832fdaea07e6e07e638d"
+      }
+    },
+    {
+      "path": "audio/card-play.ogg",
+      "kind": "audio",
+      "bytes": 10445,
+      "source": {
+        "kind": "reuse",
+        "url": "https://kenney.nl/assets/casino-audio",
+        "origin": "modes/guided/skills/ga-audio/packs/assets/casino-audio/Audio/card-shove-2.ogg",
+        "author": "Kenney Vleugels",
+        "license": "CC0-1.0",
+        "sha256": "8e95c1d3ae94b5b91bc663432ad7c3bf4e03a541c22ec10fa51c65fe0e29054b"
+      }
+    },
+    {
+      "path": "audio/hit-metal.ogg",
+      "kind": "audio",
+      "bytes": 6967,
+      "source": {
+        "kind": "reuse",
+        "url": "https://kenney.nl/assets/impact-sounds",
+        "origin": "modes/guided/skills/ga-audio/packs/assets/impact-sounds/Audio/impactMetal_light_001.ogg",
+        "author": "Kenney Vleugels",
+        "license": "CC0-1.0",
+        "sha256": "fba69c467ddd85da7b1d82e259f936b876d9ba6a3d6f1b24bdd10468e46bfe08"
+      }
+    },
+    {
+      "path": "audio/counter-bell.ogg",
+      "kind": "audio",
+      "bytes": 6529,
+      "source": {
+        "kind": "reuse",
+        "url": "https://kenney.nl/assets/impact-sounds",
+        "origin": "modes/guided/skills/ga-audio/packs/assets/impact-sounds/Audio/impactBell_heavy_004.ogg",
+        "author": "Kenney Vleugels",
+        "license": "CC0-1.0",
+        "sha256": "49fe4fafa2001bd0d312976796824571ca8429851f285997e1327d17bb34fd00"
+      }
+    },
+    {
+      "path": "audio/break-glass.ogg",
+      "kind": "audio",
+      "bytes": 6562,
+      "source": {
+        "kind": "reuse",
+        "url": "https://kenney.nl/assets/impact-sounds",
+        "origin": "modes/guided/skills/ga-audio/packs/assets/impact-sounds/Audio/impactGlass_light_002.ogg",
+        "author": "Kenney Vleugels",
+        "license": "CC0-1.0",
+        "sha256": "710db7451bb7857b9140dfe6afe4621ea2188ad65eda3919c569d1bb285b933d"
+      }
+    },
+    {
+      "path": "audio/shield-wood.ogg",
+      "kind": "audio",
+      "bytes": 6233,
+      "source": {
+        "kind": "reuse",
+        "url": "https://kenney.nl/assets/impact-sounds",
+        "origin": "modes/guided/skills/ga-audio/packs/assets/impact-sounds/Audio/impactWood_heavy_000.ogg",
+        "author": "Kenney Vleugels",
+        "license": "CC0-1.0",
+        "sha256": "15ff82332f342c30e469215539e1cc57e11b221aa2cf7e11e811d313a9927f3d"
+      }
+    },
+    {
+      "path": "audio/ui-click.ogg",
+      "kind": "audio",
+      "bytes": 4876,
+      "source": {
+        "kind": "reuse",
+        "url": "https://kenney.nl/assets/interface-sounds",
+        "origin": "modes/guided/skills/ga-audio/packs/assets/interface-sounds/Audio/click_001.ogg",
+        "author": "Kenney Vleugels",
+        "license": "CC0-1.0",
+        "sha256": "ccfb7fa0cccdd9faec0eb16033c732b1e308d139d80f799161495d58f7adcdb9"
+      }
+    },
+    {
+      "path": "audio/ui-confirm.ogg",
+      "kind": "audio",
+      "bytes": 14169,
+      "source": {
+        "kind": "reuse",
+        "url": "https://kenney.nl/assets/interface-sounds",
+        "origin": "modes/guided/skills/ga-audio/packs/assets/interface-sounds/Audio/confirmation_002.ogg",
+        "author": "Kenney Vleugels",
+        "license": "CC0-1.0",
+        "sha256": "33b17a9a9a2397c62b285c52c33a907fdffb476909c99e42dde603f6a7a8b12c"
+      }
+    },
+    {
+      "path": "audio/heal-chime.ogg",
+      "kind": "audio",
+      "bytes": 6411,
+      "source": {
+        "kind": "reuse",
+        "url": "https://kenney.nl/assets/interface-sounds",
+        "origin": "modes/guided/skills/ga-audio/packs/assets/interface-sounds/Audio/drop_002.ogg",
+        "author": "Kenney Vleugels",
+        "license": "CC0-1.0",
+        "sha256": "4ac4d1cef7e936965cbf795852ca2020300b9e2ba7daa59f2bf4f1f7bf416218"
+      }
+    },
+    {
+      "path": "sprites/title-cover.png",
+      "kind": "backdrop",
+      "size": {
+        "w": 1280,
+        "h": 720
+      },
+      "source": {
+        "kind": "generated",
+        "provider": "nano-banana"
+      }
+    }
+  ]
+}
